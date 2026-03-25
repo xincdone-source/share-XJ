@@ -1,0 +1,492 @@
+<!DOCTYPE html><html class="dark" lang="zh"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "secondary-dim": "#d4d4d7",
+              "inverse-surface": "#f9f9ff",
+              "on-secondary": "#505254",
+              "surface-container-high": "#1d2025",
+              "surface-container-highest": "#23262c",
+              "primary": "#81ecff",
+              "on-secondary-container": "#d0d0d3",
+              "on-background": "#f6f6fc",
+              "surface": "#0c0e12",
+              "on-tertiary-container": "#005b5e",
+              "on-primary": "#005762",
+              "on-error": "#490006",
+              "outline": "#74757a",
+              "secondary-container": "#454749",
+              "surface-dim": "#0c0e12",
+              "tertiary-container": "#6bf7fb",
+              "tertiary": "#b7fdff",
+              "on-surface": "#f6f6fc",
+              "on-secondary-fixed-variant": "#5a5c5e",
+              "primary-container": "#00e3fd",
+              "on-primary-fixed": "#003840",
+              "on-surface-variant": "#aaabb0",
+              "surface-variant": "#23262c",
+              "surface-container-low": "#111318",
+              "on-secondary-fixed": "#3e3f42",
+              "on-primary-container": "#004d57",
+              "background": "#0c0e12",
+              "surface-container-lowest": "#000000",
+              "error-container": "#9f0519",
+              "primary-fixed": "#00e3fd",
+              "secondary-fixed-dim": "#d4d4d7",
+              "on-tertiary-fixed": "#004749",
+              "secondary-fixed": "#e2e2e5",
+              "surface-bright": "#292c33",
+              "secondary": "#e2e2e5",
+              "on-tertiary": "#006567",
+              "error": "#ff716c",
+              "on-error-container": "#ffa8a3",
+              "outline-variant": "#46484d",
+              "inverse-primary": "#006976",
+              "surface-container": "#171a1f",
+              "primary-dim": "#00d4ec",
+              "error-dim": "#d7383b",
+              "inverse-on-surface": "#53555a",
+              "tertiary-fixed": "#6bf7fb",
+              "on-primary-fixed-variant": "#005762",
+              "tertiary-fixed-dim": "#5ae8ec",
+              "tertiary-dim": "#53e2e6",
+              "primary-fixed-dim": "#00d4ec",
+              "on-tertiary-fixed-variant": "#006669",
+              "surface-tint": "#81ecff"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #0c0e12;
+            color: #f6f6fc;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        .glass-card {
+            background: rgba(35, 38, 44, 0.4);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(129, 236, 255, 0.1);
+        }
+        .hero-gradient {
+            background: radial-gradient(circle at 50% -20%, rgba(129, 236, 255, 0.15) 0%, transparent 70%);
+        }
+        .signature-glow {
+            background: linear-gradient(45deg, #81ecff, #00e3fd);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .mesh-bg {
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(129, 236, 255, 0.05) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(129, 236, 255, 0.05) 0px, transparent 50%);
+        }
+        .carousel-container {
+            scroll-behavior: smooth;
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .carousel-container::-webkit-scrollbar {
+            display: none;
+        }
+        .carousel-page {
+            flex: 0 0 100%;
+            transition: transform 0.6s cubic-bezier(0.645, 0.045, 0.355, 1), opacity 0.6s ease;
+        }
+        .slide-hidden {
+            opacity: 0;
+            pointer-events: none;
+            position: absolute;
+            transform: translateX(20px);
+        }
+        .slide-active {
+            opacity: 1;
+            pointer-events: auto;
+            position: relative;
+            transform: translateX(0);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface selection:bg-primary/30">
+<!-- Top Navigation Shell -->
+<nav class="fixed top-0 w-full z-50 bg-slate-950/40 backdrop-blur-xl flex justify-between items-center px-6 h-16 shadow-[0_1px_0_0_rgba(255,255,255,0.05)]">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-cyan-400 cursor-pointer hover:opacity-80 transition-opacity active:scale-95 duration-300" style="">menu</span>
+<h1 class="text-2xl font-black tracking-tighter text-slate-50 font-manrope" style="">AETHER</h1>
+</div>
+<div class="hidden md:flex items-center space-x-8 text-sm font-label tracking-widest uppercase">
+<a class="text-cyan-400 hover:opacity-80 transition-opacity" href="#" style="">首页</a>
+<a class="text-slate-400 hover:opacity-80 transition-opacity" href="#" style="">项目详情</a>
+<a class="text-slate-400 hover:opacity-80 transition-opacity" href="#" style="">团队风采</a>
+<a class="text-slate-400 hover:opacity-80 transition-opacity" href="#" style="">装备中心</a>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full overflow-hidden border border-white/10 cursor-pointer active:scale-95 duration-300">
+<img alt="User profile" class="w-full h-full object-cover" data-alt="close up professional headshot of a person with high-end lighting and futuristic aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuARQngFCI5iR2Wwbo2bjrSPHy6Otpx_kgN50mJKFpB3wkEf8zWMusFH6CFlj6XfGtQXgPXCHLFk_H8Z2vczgTt6lXVvI23pQ88JCg34hxHeGHiiNUQSRkwjt-1ygeu2streeiAmsEn8BK7ifCON_UFAi6Aan5RGFrjL4RC80UdIiW1WODn5yhg4xchoVHVl_P2F7PnmsEd_RGBy0dYZiqaUITpnvJctdCoPkWlVUiW5zIZYI-er0nRantL4ykFSPCdfOcz1Fo6YwcDj" style="">
+</div>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="relative pt-16 pb-32 mesh-bg">
+<!-- Hero Section -->
+<section class="relative min-h-[795px] flex flex-col items-center justify-center px-6 overflow-hidden hero-gradient">
+<div class="absolute inset-0 z-0">
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[140%] h-full opacity-30 blur-[100px] pointer-events-none">
+<div class="absolute inset-0 bg-primary/20 rounded-full animate-pulse"></div>
+</div>
+</div>
+<div class="relative z-10 text-center max-w-5xl">
+<div class="inline-flex items-center px-4 py-1.5 rounded-full glass-card mb-8">
+<span class="w-2 h-2 rounded-full bg-primary animate-ping mr-3"></span>
+<span class="text-[10px] font-label uppercase tracking-[0.2em] text-on-surface-variant" style="">Travel plan 2.0</span>
+</div>
+<h2 class="text-6xl md:text-9xl font-headline font-extrabold tracking-tighter leading-[0.85] mb-6" style="">
+                    1001 <br>
+<span class="signature-glow" style="">出逃实验室</span>
+</h2>
+<p class="text-xl md:text-2xl text-on-surface-variant font-body max-w-2xl mx-auto leading-relaxed mb-12" style="">2026专业团队新疆伊犁旅行攻略</p>
+<div class="flex flex-col md:flex-row gap-6 justify-center items-center">
+<button class="w-full md:w-auto px-10 py-5 rounded-full bg-gradient-to-r from-primary to-primary-container text-on-primary font-headline font-bold text-lg active:scale-95 transition-transform" style="">查看旅行计划</button>
+<button class="w-full md:w-auto px-10 py-5 rounded-full glass-card text-on-surface font-headline font-bold text-lg active:scale-95 transition-transform" onclick="document.getElementById('team-section').scrollIntoView({ behavior: 'smooth' })" style="">
+                        了解专业团队</button>
+</div>
+</div>
+<!-- Floating Decorative Glass Cards -->
+<div class="absolute bottom-10 left-10 hidden lg:block glass-card p-6 rounded-xl rotate-[-5deg] max-w-xs">
+<span class="material-symbols-outlined text-primary mb-4" style="font-variation-settings: &quot;FILL&quot; 1;">landscape</span>
+<p class="text-sm text-on-surface-variant" style="">深度探索高海拔极限秘境，领略常人罕见的自然奇观。</p>
+</div>
+<div class="absolute top-40 right-10 hidden lg:block glass-card p-6 rounded-xl rotate-[3deg] max-w-xs">
+<span class="material-symbols-outlined text-primary mb-4" style="font-variation-settings: &quot;FILL&quot; 1;">security</span>
+<p class="text-sm text-on-surface-variant" style="">专业领队全时陪伴，全方位的安全保障体系。</p>
+</div>
+</section>
+<!-- Project Overview & Logistics -->
+<section class="px-6 py-24 max-w-7xl mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Highlight Card 1 -->
+<div class="lg:col-span-2 group relative h-[400px] rounded-xl overflow-hidden glass-card p-10 flex flex-col justify-end">
+<img class="absolute inset-0 w-full h-full object-cover opacity-40 transition-transform duration-700 group-hover:scale-110" data-alt="majestic snow-capped mountain peaks at dawn with deep blue and purple sky textures and soft glowing highlights" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAS4k-a5jsmFUCYCPhuG9EoBCLACYVoxH8NGF7tMOgLkwbavIvG-ByoBySpduL8kRQ5Z_MH8tH9gZrTBRztQ9t1yKHGZO5D04yxfFY8o0AiOd_thri2N17_JGsGDq7unJEfwheT0yVjuwrvilnwYA4JC2hupoj06uxfVU-t2onWBXqkdN2EIK4hgYEQFG0yo1rudDO0zfDa0KMLta-egk4yPlBtG3XihDB33aJ_MzVgfUzC0jsTt5eUbDYKV7eNp-Gt7aSa2nGjcpSz" style="">
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent"></div>
+<div class="relative z-10">
+<h3 class="text-3xl font-headline font-bold mb-4" style="">新疆伊犁<div class="" style="">Yili, Xinjiang</div></h3>
+<p class="text-on-surface-variant max-w-md" style="">重庆直飞，15人4天4晚自驾游，横穿高山 草甸 赛湖 雪原，穷哥们的极致性价比之旅</p>
+<div class="flex items-center gap-4 mt-8">
+<div class="flex -space-x-3">
+<div class="w-10 h-10 rounded-full border-2 border-surface bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-xs" style="">flight_takeoff</span>
+</div>
+<div class="w-10 h-10 rounded-full border-2 border-surface bg-primary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-xs text-primary" style="">local_airport</span>
+</div>
+</div>
+<span class="text-xs font-label uppercase tracking-widest text-primary" style="">报名通道已就绪</span>
+</div>
+</div>
+</div>
+<!-- Highlight Card 2 -->
+<div class="relative h-[400px] rounded-xl overflow-hidden glass-card p-10 flex flex-col justify-between">
+<div class="z-10">
+<span class="material-symbols-outlined text-primary text-4xl mb-6" style="">car_rental</span>
+<h3 class="text-2xl font-headline font-bold mb-4" style="">顶级车队配置</h3>
+<p class="text-on-surface-variant" style="">3辆专业级越野车队，6名团队严选主副驾驶员，为您保驾护航，征服一切崎岖。</p><div><font color="#81ecff" face="Inter"><span class="" style="font-size: 12px; letter-spacing: 1.2px; text-transform: uppercase;">车队选择见详情页，服从先到先选（主副驾除外），默认服从调剂</span></font></div><p class="" style=""></p>
+</div>
+<div class="mt-8">
+<div class="text-4xl font-headline font-extrabold text-primary" style=""><h3 class="text-2xl font-headline font-bold mb-4" style="--tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-pinch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-gradient-from-position: ; --tw-gradient-via-position: ; --tw-gradient-to-position: ; --tw-ordinal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; --tw-ring-offset-color: #fff; --tw-ring-color: rgb(59 130 246 / 0.5); --tw-ring-offset-shadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --tw-shadow-colored: 0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contrast: ; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightness: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-saturate: ; --tw-backdrop-sepia: ; --tw-contain-size: ; --tw-contain-layout: ; --tw-contain-paint: ; --tw-contain-style: ; color: rgb(246, 246, 252); outline: none !important;">专业级路线安排</h3></div>
+<div class="text-[10px] font-label uppercase tracking-widest text-on-secondary-container" style="">e人时间管理，计划到秒，环线设计不走回头路，主打累死驾驶员理念，让您每日遇到不同风景。</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Team Section -->
+<section class="px-6 py-24 max-w-7xl mx-auto overflow-hidden" id="team-section">
+<div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
+<div class="max-w-2xl">
+<h2 class="text-5xl font-headline font-bold tracking-tight mb-6" style="">1001专业团队</h2>
+<p class="text-on-surface-variant text-lg" style="">汇聚15位业内顶尖专家，从点子王、行动哥到都行姐、气氛组，为您构建全方位的情绪矩阵。</p>
+</div>
+<div class="flex gap-4">
+<button class="w-14 h-14 rounded-full glass-card flex items-center justify-center cursor-pointer hover:bg-primary/20 hover:border-primary/40 transition-all active:scale-90" id="prevBtn" style="">
+<span class="material-symbols-outlined text-on-surface" style="">west</span>
+</button>
+<button class="w-14 h-14 rounded-full glass-card flex items-center justify-center cursor-pointer hover:bg-primary/20 hover:border-primary/40 transition-all active:scale-90" id="nextBtn" style="">
+<span class="material-symbols-outlined text-on-surface" style="">east</span>
+</button>
+</div>
+</div>
+<div class="relative min-h-[500px]">
+<!-- Page 1 -->
+<div class="carousel-page grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 slide-hidden" id="page-1" style="transform: translateX(-40px);">
+<!-- Team Member 1 -->
+<div class="group relative rounded-xl bg-surface-container-low p-6 border border-transparent hover:border-primary/30 transition-all duration-500 overflow-hidden">
+<div class="relative z-10">
+<div class="w-20 h-20 rounded-full overflow-hidden mb-6 border-2 border-primary/20">
+<img alt="Alex Chen" class="w-full h-full object-cover" data-alt="portrait" src="https://lh3.googleusercontent.com/aida/ADBb0uhI5EhPQC58MYEFABJ0T6_mPBqfQTH0EKj7aKJ99_bkt6m29NbOAEZcc9hnYNr4PCMfxBoYxMyCdAjEA0hjc-Syp7F7x2rc8Qoelcmsan3ouOwbTISb4UP-MUz0F5JIkS4b4J7XSWKFuBMDM9hB3R8-bXFnL2k1Y0COyeFMSYnQrqJdo1qLFAG_XqoNZEwqZdM88ZtxoLJHqvijisoD7IK8PMGZtz0b9LO6MBOpaYsXBiA687Ml6BR7GwSAvgX3eViL0S-Y2U9tmzw" style="">
+</div>
+<h4 class="text-lg font-headline font-bold mb-1" style="">Ms. 大师姐</h4>
+<p class="text-primary text-[10px] font-label uppercase tracking-widest mb-3" style="">首席大师姐</p>
+<p class="text-on-surface-variant text-xs leading-relaxed" style="">1001第一实验师，表情包界的最高的山</p>
+</div>
+</div>
+<!-- Team Member 2 -->
+<div class="group relative rounded-xl bg-surface-container-low p-6 border border-transparent hover:border-primary/30 transition-all duration-500 overflow-hidden">
+<div class="relative z-10">
+<div class="w-20 h-20 rounded-full overflow-hidden mb-6 border-2 border-primary/20">
+<img alt="Sarah Wu" class="w-full h-full object-cover" data-alt="portrait" src="https://lh3.googleusercontent.com/aida/ADBb0ui8leEU7tcShLOeAJdrlyCRL3T2ASuJAJ7QgD4elACU4nZy-9qtE8bFe1XyEwK2JjqVUiVA68svG3_4gx8EQUguuWDrZRTzhsE9vNccyENgOS0QkCydH2bc5szxcJ4qYTkzTRNd5Y7xpwIlYnSz9LSw74-hKtrW3jgzRjFlJFErrH26Gs2dp3_BMSP0eJVn_xLHDbSBqNs7LLoqtuUwus0wKJtdDKb5ulRdjHdxqV3QJcNA5UTfx9bHjy-44CQ8Q7I1gLKqM7IYSI8" style="">
+</div>
+<h4 class="text-lg font-headline font-bold mb-1" style="">Mr. 万主席</h4>
+<p class="text-primary text-[10px] font-label uppercase tracking-widest mb-3" style="">学院话事人</p>
+<p class="text-on-surface-variant text-xs leading-relaxed" style="">权威研会主席，万氏集团少爷，装货</p>
+</div>
+</div>
+<!-- Team Member 3 -->
+<div class="group relative rounded-xl bg-surface-container-low p-6 border border-transparent hover:border-primary/30 transition-all duration-500 overflow-hidden">
+<div class="relative z-10">
+<div class="w-20 h-20 rounded-full overflow-hidden mb-6 border-2 border-primary/20">
+<img alt="Mark Zhao" class="w-full h-full object-cover" data-alt="portrait" src="https://lh3.googleusercontent.com/aida/ADBb0ugPSmR04wvQzi3KXMNvOPStf81ZtFYATK0y0r-K1Dh61b2XVjtenNEplkHRbhhgKvO9EeMVIxS1jOWrqZED5Es4hVETInf3WsrCqcRpzkSxf-1zBeHMoSDqk10CiefWprTy7GZCdZsbIkpx2hY5nG5crnfChNM4nWAxULzRveaL4lpVK2r2c7IilQgOYLgGYKQKoUCuPti6dlXx377tj9z8UpV8Z7C1AdPbk3lj1qx2KgxA6uZZB6Rx3mnhMdO1hqxpqppEIAwawgE" style="">
+</div>
+<h4 class="text-lg font-headline font-bold mb-1" style="">Ms. 佳姐</h4>
+<p class="text-primary text-[10px] font-label uppercase tracking-widest mb-3" style="">魔丸</p>
+<p class="text-on-surface-variant text-xs leading-relaxed" style="">阴阳大师，死宅女，合影超标怪</p>
+</div>
+</div>
+<!-- Team Member 4 -->
+<div class="group relative rounded-xl bg-surface-container-low p-6 border border-transparent hover:border-primary/30 transition-all duration-500 overflow-hidden">
+<div class="relative z-10">
+<div class="w-20 h-20 rounded-full overflow-hidden mb-6 border-2 border-primary/20">
+<img alt="Elena Lin" class="w-full h-full object-cover" data-alt="portrait" src="https://lh3.googleusercontent.com/aida/ADBb0ui-Z_Rka-XmGIdC2z_0Y4SVNWiUHaVYjSGvAm0xY4M3lDZMx0C0ltMHhAnsWNWPdoUlxXgWuvjhAVSVx1s9PBW7LF0-T8ohwWxApooD35Os3f9BoX-GZ3Avl2O2aD74AD71UOmKRFOkYQuRZB9Ji4HtqOa1Qk4Xze1eZWQLjxM3t24V_sOoXqpKRA928pYlRpiUcgPNMTwgzzVgxZPV4Bx0LRK1ECindWJtsG2F9nZPO2VW8Eo7Zx9eyv9Fq4JP0v0WoYgV_VaqjQY" style="">
+</div>
+<h4 class="text-lg font-headline font-bold mb-1" style="">Mr. 教练</h4>
+<p class="text-primary text-[10px] font-label uppercase tracking-widest mb-3" style="">自律超人</p>
+<p class="text-on-surface-variant text-xs leading-relaxed" style="">1001自己的罗尼库尔曼，生气状态下可一拳打爆地球</p>
+</div>
+</div>
+<!-- Team Member 5 -->
+<div class="group relative rounded-xl bg-surface-container-low p-6 border border-transparent hover:border-primary/30 transition-all duration-500 overflow-hidden">
+<div class="relative z-10">
+<div class="w-20 h-20 rounded-full overflow-hidden mb-6 border-2 border-primary/20">
+<img alt="David Kang" class="w-full h-full object-cover" data-alt="portrait of a strong man" src="https://lh3.googleusercontent.com/aida/ADBb0ug7GNMxREg-XX89ORP0hiM_eiG4icDFLOwAgPui4cRJk5Rx0g_0GAK9fmNUFKktkCRK6tnbEy7o5ggxJ0hdvjMYDmwXbQ8qzscRrnPbFgSNbWlpVOPVZd-v33KOMcS263MhpiHVrgWIJ3UpEesg1-Z5MJESXqH1t6ZpfnCDK_wDnhlZ7x1idfIce3Em5T-iPMx2gSswkgaBQv0C8biaSxXnGZZB-RvUfNOm-P9gCwOIFgagwZND18_NTA4mdTiXXBuZh4JQGmPNeUk" style="">
+</div>
+<h4 class="text-lg font-headline font-bold mb-1" style="">Ms. 丹姐</h4>
+<p class="text-primary text-[10px] font-label uppercase tracking-widest mb-3" style="">灵珠</p>
+<p class="text-on-surface-variant text-xs leading-relaxed" style="">团队最强大脑，会玩智能手机</p>
+</div>
+</div>
+</div>
+<!-- Page 2 -->
+<div class="carousel-page grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 slide-hidden" id="page-2" style="transform: translateX(-40px);"><!-- Team Member 6 -->
+<div class="group relative rounded-xl bg-surface-container-low p-6 border border-transparent hover:border-primary/30 transition-all duration-500 overflow-hidden">
+<div class="relative z-10">
+<div class="w-20 h-20 rounded-full overflow-hidden mb-6 border-2 border-primary/20">
+<img alt="Alex Chen" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/ADBb0uhV02aOtqGvwsp3xsxzUP6gCgZ04G6uMMpgD5IUUMWEz7PO9SbrmCGRtN7knkMx_a4fFmQ7zGkBMM034nGW9QiixvchBKWQ1VB4kioWqIowtxwpY4gvLBeqDNRvl76bOigl-DDR5cToRVNGsPg1Lrx1wgMCMCtb9853WTgw2Oxt4p2t6oJDghdcFAribdnl-AZCm-NJjgyN4ZfwDAd8qZwpuoqQARuV-K8B2kJO8c6japF-2ksCxBH4JKkJzOdbK5IL1UelYIIuaQ" style="">
+</div>
+<h4 class="text-lg font-headline font-bold mb-1" style="">Mr. 鸟</h4>
+<p class="text-primary text-[10px] font-label uppercase tracking-widest mb-3" style="">双相患者</p>
+<p class="text-on-surface-variant text-xs leading-relaxed" style="">智障儿童欢乐多</p>
+</div>
+</div>
+<!-- Team Member 7 -->
+<div class="group relative rounded-xl bg-surface-container-low p-6 border border-transparent hover:border-primary/30 transition-all duration-500 overflow-hidden">
+<div class="relative z-10">
+<div class="w-20 h-20 rounded-full overflow-hidden mb-6 border-2 border-primary/20">
+<img alt="Sarah Wu" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/ADBb0ugMn7avAboUq31Y74zUFatINJDckEi1MUxbVSsRdESXKGpFY8QJsQTTwfbbYJHhz0TgCzQvvJdFtpVef5JqOcd2Mb_b70TwHZWJB8co08GuPgysgYopn7CMPh6NHY3vdpH2BNrIVicR1ju6F4wtz1KLRMGiCGDntQytpn4QkJ2CDQBH4KRdBxdW5pVxKu1tPAglghzprtuaidOAHyBRKnc4_PyLXqO2kTJ9jywKm31M7YBf_ncnIWzn7LWNXk-mTFY4noQRkHTADg" style="">
+</div>
+<h4 class="text-lg font-headline font-bold mb-1" style="">Mr. 吴百恩</h4>
+<p class="text-primary text-[10px] font-label uppercase tracking-widest mb-3" style=""><br></p>
+<p class="text-on-surface-variant text-xs leading-relaxed" style="">这个人很神秘，什么也没有留下</p>
+</div>
+</div>
+<!-- Team Member 8 -->
+<div class="group relative rounded-xl bg-surface-container-low p-6 border border-transparent hover:border-primary/30 transition-all duration-500 overflow-hidden">
+<div class="relative z-10">
+<div class="w-20 h-20 rounded-full overflow-hidden mb-6 border-2 border-primary/20">
+<img alt="Mark Zhao" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/ADBb0uh-b6KsanEocatIRQdfXnow5iSsi6DF-1nP-tDN-MOqmWOnjGqk0JsMigHwzORFiOh7ekroJUGjAe9-iOL92OT7KpGCXExjkIe1pZJEBbMmWslD-O6EHCV6fwYM1T8_iM6n2wLIVm5oO0JuFVcuRwvfE_mpVwIYc3P_L20F7wUB5ulrXafQqKk__jS8jI9VAz4B_a6-10Nk-4rvEPienFqKyDqK4hQww6t_b1VMO4Ph0fmnuBtw6wgr-XDfxa1X2RQOICDteqBpOg" style="">
+</div>
+<h4 class="text-lg font-headline font-bold mb-1" style="">Mr. 大师姐夫</h4>
+<p class="text-primary text-[10px] font-label uppercase tracking-widest mb-3" style="">首席大师兄</p>
+<p class="text-on-surface-variant text-xs leading-relaxed" style="">宗门太子，空军界最长的河</p>
+</div>
+</div>
+<!-- Team Member 9 -->
+<div class="group relative rounded-xl bg-surface-container-low p-6 border border-transparent hover:border-primary/30 transition-all duration-500 overflow-hidden">
+<div class="relative z-10">
+<div class="w-20 h-20 rounded-full overflow-hidden mb-6 border-2 border-primary/20">
+<img alt="Elena Lin" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/ADBb0uiJXbldq8YEXHqLYHK-MTdFiM46vgm0ZPJQJD7j6elOfLKvW9tdfDfWxOgJXHkhY8irM0fQuRZejxXJV4jiALsFQ3YFK1PBpsrfa02ag9CBkZYs1jjz1SyVDurtI7bd6AxYQuiGVqyzAdWitIjGOD-s8HMvIWPbpP--aqytvo_E7jf0xGVbZxoBlRdQtukQrrbcoC_2ihRus2c3ZeCImaeyuXJeGPyVSOY-cA3HlrwExjzwTuT1urPav-d9rbyGI8GRwHSYZtlCtI8" style="">
+</div>
+<h4 class="text-lg font-headline font-bold mb-1" style="">Mr. 梗师兄</h4>
+<p class="text-primary text-[10px] font-label uppercase tracking-widest mb-3" style="">点子王</p>
+<p class="text-on-surface-variant text-xs leading-relaxed" style="">今天没有新段子，但是有个新点子</p>
+</div>
+</div>
+<!-- Team Member 10 -->
+<div class="group relative rounded-xl bg-surface-container-low p-6 border border-transparent hover:border-primary/30 transition-all duration-500 overflow-hidden">
+<div class="relative z-10">
+<div class="w-20 h-20 rounded-full overflow-hidden mb-6 border-2 border-primary/20">
+<img alt="David Kang" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/ADBb0uhs1HW1mMSmz6Te8bHJQMLsCjKPrjlDUnE1Jq61oGBtCREppBL0TGmdgGYUwlO-auFASTSVd1YxROfkMpWgn5HhUkzQ-qxZJk-sD-UkTHJnaFQLtAs8PCoQSajE5H5cMnvjsjExJWX13iAZjEHt4tmsWKhmX1QopIJqrvjg5El9c1md6BePN334ubXGNYYbrLly0O-oAkasKo4d3feia5abhdObgwTjKFjosqUn2n3TP7Dxn9rXqAIyUc6SSwbpHaED1W8uhA10Bok" style="">
+</div>
+<h4 class="text-lg font-headline font-bold mb-1" style="">Mr. 陈主席</h4>
+<p class="text-primary text-[10px] font-label uppercase tracking-widest mb-3" style="">行动哥</p>
+<p class="text-on-surface-variant text-xs leading-relaxed" style="">无能的前主席，有麻烦找他就对了，至于麻烦怎么来的不要问</p>
+</div>
+</div></div>
+<!-- Page 3 -->
+<div class="carousel-page grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 slide-active" id="page-3" style="transform: translateX(0px);">
+<!-- Team Member 11 -->
+<div class="group relative rounded-xl bg-surface-container-low p-6 border border-transparent hover:border-primary/30 transition-all duration-500 overflow-hidden">
+<div class="relative z-10">
+<div class="w-20 h-20 rounded-full overflow-hidden mb-6 border-2 border-primary/20">
+<img alt="Ryan Tan" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/ADBb0ugYsGLgqr4mUtbV4tfD6rcHpAPAKlzXGTLkevGL4SwL252epaSQyxy5UMA2rv67tnpgUpyBCO1LByF2_qI6Mk8gD4ZyNLfIAVHbZXTEw0rQgFuWZQ26FD_ywMdmQF442SkHBOZuCVuwm-Pd153bPSpH9RqPg8kY8DUZIWjYGhTsJDHay-5t7-jqX3k52QpZjfLYwNz58AhxTB0EGvuaO3xjYY6GSBvxFf1ryFv4jwIpt5YzyveitDN2UZd-Ni2jL8SBIsJgBijqZLg" style="">
+</div>
+<h4 class="text-lg font-headline font-bold mb-1" style="">Ms. 雯姐</h4>
+<p class="text-primary text-[10px] font-label uppercase tracking-widest mb-3" style="">古代人</p>
+<p class="text-on-surface-variant text-xs leading-relaxed" style="">这是最好的驾驶员，这是最坏的驾驶员</p>
+</div>
+</div>
+<!-- Team Member 12 -->
+<div class="group relative rounded-xl bg-surface-container-low p-6 border border-transparent hover:border-primary/30 transition-all duration-500 overflow-hidden">
+<div class="relative z-10">
+<div class="w-20 h-20 rounded-full overflow-hidden mb-6 border-2 border-primary/20">
+<img alt="Lily Sun" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/ADBb0uhhb5oBFgNs5z70WapzZlHTb74wMzRzFhUFUughb4Dz-qjWmm1gtYho46la9PkC0qYVv9KtjHMxN7F8EHLupadXmL3CRHywa1bCazNnjepTLJZ0Bqb-rIRVO85lprbssLZTCcPDuLxPeHfNnJZqChHnBBSdN42hMaQSof3Ch3qaD3y1VKmSGnIpjyVHHpYgEDu9cs1YDpjZuBusUs20h1IejUsWrzlkTkrq_I1R8Dw6jt3Pkr2dQ36jWkZceaS5B6wxGttfpupFRBw" style="">
+</div>
+<h4 class="text-lg font-headline font-bold mb-1" style="">Ms. 席文</h4>
+<p class="text-primary text-[10px] font-label uppercase tracking-widest mb-3" style="">魔丸接班人</p>
+<p class="text-on-surface-variant text-xs leading-relaxed" style=""><br></p>
+</div>
+</div>
+<!-- Team Member 13 -->
+<div class="group relative rounded-xl bg-surface-container-low p-6 border border-transparent hover:border-primary/30 transition-all duration-500 overflow-hidden">
+<div class="relative z-10">
+<div class="w-20 h-20 rounded-full overflow-hidden mb-6 border-2 border-primary/20">
+<img alt="Tom Chen" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/ADBb0uj5Py4FNvSmEJqGFgwefDarG8FYKiYtc1Jnfh9nAREqeworLT0N2ggdzmCUedsVarJxIUll9SLxol-0P-L8u6HOo-J_Dn-ZbMapXOY1DjqAVX2IieDMmyB3eDosTyzoKaVz1vgSMUNfsQiiaXa4aRF787NfjcsSFSAdPU5ceAr2VgJ_DK0OUSvbCDP1S93SJRwfAqOcRiqHGKGXbkTjBJL_uaACz8ol_RUalNP2SDff7NjITwUkroaga46YlwRIoOf5tA_Qw48nE68" style="">
+</div>
+<h4 class="text-lg font-headline font-bold mb-1" style="">Ms. 金银</h4>
+<p class="text-primary text-[10px] font-label uppercase tracking-widest mb-3" style="">灵珠接班人</p>
+<p class="text-on-surface-variant text-xs leading-relaxed" style="">搞怪表情包真人 都行患者</p>
+</div>
+</div>
+<!-- Team Member 14 -->
+<div class="group relative rounded-xl bg-surface-container-low p-6 border border-transparent hover:border-primary/30 transition-all duration-500 overflow-hidden">
+<div class="relative z-10">
+<div class="w-20 h-20 rounded-full overflow-hidden mb-6 border-2 border-primary/20">
+<img alt="Nina He" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/ADBb0uhfLbvhSjo5To0xKkl-_3WReAt9t9P0YdogjLU6SdTs9uJNWRNiH1X_uAxaVvWoQrTi-rrrxcqz35fJAh0sdT7KZUOVuxVDWojiOvY3UgpKGjNLhUu0K5BwfFtYzRuX9yikAKXswOO3J_x1KImouH5kudgA3XKyJJLDoxFHoccFB_YXuz-Kqx0yr5veo7vFtnha_sIc09c-f3uB7wo4HU8fLwdWADc5k08jlXgU7etiXXsfSZ-gUcK5JvRBe_39QfzthBLufL0TuQ" style="">
+</div>
+<h4 class="text-lg font-headline font-bold mb-1" style="">Ms.&nbsp; 杨嘻嘻</h4>
+<p class="text-primary text-[10px] font-label uppercase tracking-widest mb-3" style="">学院第二话事人</p>
+<p class="text-on-surface-variant text-xs leading-relaxed" style="">我没有秘密</p>
+</div>
+</div>
+<!-- Team Member 15 -->
+<div class="group relative rounded-xl bg-surface-container-low p-6 border border-transparent hover:border-primary/30 transition-all duration-500 overflow-hidden">
+<div class="relative z-10">
+<div class="w-20 h-20 rounded-full overflow-hidden mb-6 border-2 border-primary/20">
+<img alt="Victor Wu" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/ADBb0ui8xhzwwp3o0_vz3mf5S9GX1s3tyrSpEquI8Aw0NpeWkPm2fqQSa1CtB7wXR3L4E_eZvitBPMp8hy6bMS2hkYi3MsAGm0TofNZglQsMFcTG8VIq2aHpggOzfAnpFe5yZp8K9pGce6G7XlJ6l55NJRc3VL0aqomUctPAD__4YTPCfDMOK7TXZLRcKn6rDoN1t90Mk_ZKuCRGBEXamXTEDoDMWhdemNxR-8hIRSANFX6kZUKGfPW8S_NsyHK-aTAyG0YB6OrU9NqA7g" style="">
+</div>
+<h4 class="text-lg font-headline font-bold mb-1" style="">Ms. 阿岳</h4>
+<p class="text-primary text-[10px] font-label uppercase tracking-widest mb-3" style="">小师妹</p>
+<p class="text-on-surface-variant text-xs leading-relaxed" style="">师兄~，那你这个计划的原理是什么呢？</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const pages = [
+            document.getElementById('page-1'),
+            document.getElementById('page-2'),
+            document.getElementById('page-3')
+        ];
+        let currentPage = 0;
+
+        const updateCarousel = (newIndex) => {
+            const direction = newIndex > currentPage ? 1 : -1;
+            
+            // Hide current page
+            pages[currentPage].classList.remove('slide-active');
+            pages[currentPage].classList.add('slide-hidden');
+            pages[currentPage].style.transform = `translateX(${-direction * 40}px)`;
+            
+            // Wait for brief exit animation
+            setTimeout(() => {
+                // Reset hidden state for future use
+                pages.forEach((p, idx) => {
+                    if(idx !== newIndex) {
+                        p.classList.add('slide-hidden');
+                        p.classList.remove('slide-active');
+                    }
+                });
+
+                // Show new page
+                pages[newIndex].style.transform = `translateX(${direction * 40}px)`;
+                // Force reflow
+                pages[newIndex].offsetHeight; 
+                pages[newIndex].classList.remove('slide-hidden');
+                pages[newIndex].classList.add('slide-active');
+                pages[newIndex].style.transform = 'translateX(0)';
+                
+                currentPage = newIndex;
+            }, 300);
+        };
+
+        document.getElementById('prevBtn').addEventListener('click', () => {
+            let nextIndex = currentPage - 1;
+            if (nextIndex < 0) nextIndex = pages.length - 1;
+            updateCarousel(nextIndex);
+        });
+
+        document.getElementById('nextBtn').addEventListener('click', () => {
+            let nextIndex = currentPage + 1;
+            if (nextIndex >= pages.length) nextIndex = 0;
+            updateCarousel(nextIndex);
+        });
+    });
+</script>
+<!-- Final CTA Section -->
+<section class="px-6 py-32 text-center max-w-4xl mx-auto">
+<h2 class="text-4xl md:text-6xl font-headline font-bold mb-8" style="">研畜逃离实验室<div class="" style="">牛马重反大自然</div></h2>
+<p class="text-on-surface-variant text-lg md:text-xl mb-12" style="">团建2.0招募已开启，仅限15名尊享名额。
+            </p><div class="" style="">（经过车辆住宿、经费管理和人员安排等方面考虑，本次活动暂不考虑其他成员参加）</div><p class="" style=""></p>
+<div class="inline-block p-1 rounded-full bg-gradient-to-r from-primary to-primary-container">
+<button class="bg-background px-12 py-4 rounded-full font-headline font-bold text-lg hover:bg-transparent hover:text-on-primary transition-all duration-500" style="">
+                    立即预约活动</button>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Shell (Mobile) -->
+<nav class="md:hidden fixed bottom-8 left-1/2 -translate-x-1/2 w-[90%] max-w-md rounded-full bg-slate-900/60 backdrop-blur-2xl border border-white/10 flex justify-around items-center h-20 px-4 z-50 shadow-[0_20px_50px_rgba(0,229,255,0.1)]">
+<div class="bg-cyan-400/10 text-cyan-400 shadow-[0_0_15px_rgba(0,229,255,0.3)] rounded-full p-3 active:scale-90 duration-500 ease-out cursor-pointer">
+<span class="material-symbols-outlined" style="font-variation-settings: &quot;FILL&quot; 1;">event_note</span>
+</div>
+<div class="text-slate-500 p-3 hover:text-cyan-200 transition-all active:scale-90 duration-500 ease-out cursor-pointer">
+<span class="material-symbols-outlined" style="">directions_car</span>
+</div>
+<div class="text-slate-500 p-3 hover:text-cyan-200 transition-all active:scale-90 duration-500 ease-out cursor-pointer">
+<span class="material-symbols-outlined" style="">bed</span>
+</div>
+<div class="text-slate-500 p-3 hover:text-cyan-200 transition-all active:scale-90 duration-500 ease-out cursor-pointer">
+<span class="material-symbols-outlined" style="">notifications</span>
+</div>
+</nav>
+</body></html>
