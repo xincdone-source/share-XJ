@@ -371,7 +371,7 @@
 <img alt="Lily Sun" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/ADBb0uhhb5oBFgNs5z70WapzZlHTb74wMzRzFhUFUughb4Dz-qjWmm1gtYho46la9PkC0qYVv9KtjHMxN7F8EHLupadXmL3CRHywa1bCazNnjepTLJZ0Bqb-rIRVO85lprbssLZTCcPDuLxPeHfNnJZqChHnBBSdN42hMaQSof3Ch3qaD3y1VKmSGnIpjyVHHpYgEDu9cs1YDpjZuBusUs20h1IejUsWrzlkTkrq_I1R8Dw6jt3Pkr2dQ36jWkZceaS5B6wxGttfpupFRBw" style="">
 </div>
 <h4 class="text-lg font-headline font-bold mb-1" style="">Ms. 席文</h4>
-<p class="text-primary text-[10px] font-label uppercase tracking-widest mb-3" style="">魔丸接班人</p>
+<p class="text-primary text-[10px] font-label uppercase tracking-widest mb-3" style=""></p>
 <p class="text-on-surface-variant text-xs leading-relaxed" style=""><br></p>
 </div>
 </div>
@@ -475,18 +475,114 @@
 </section>
 </main>
 <!-- Bottom Navigation Shell (Mobile) -->
-<nav class="md:hidden fixed bottom-8 left-1/2 -translate-x-1/2 w-[90%] max-w-md rounded-full bg-slate-900/60 backdrop-blur-2xl border border-white/10 flex justify-around items-center h-20 px-4 z-50 shadow-[0_20px_50px_rgba(0,229,255,0.1)]">
-<div class="bg-cyan-400/10 text-cyan-400 shadow-[0_0_15px_rgba(0,229,255,0.3)] rounded-full p-3 active:scale-90 duration-500 ease-out cursor-pointer">
-<span class="material-symbols-outlined" style="font-variation-settings: &quot;FILL&quot; 1;">event_note</span>
-</div>
-<div class="text-slate-500 p-3 hover:text-cyan-200 transition-all active:scale-90 duration-500 ease-out cursor-pointer">
-<span class="material-symbols-outlined" style="">directions_car</span>
-</div>
-<div class="text-slate-500 p-3 hover:text-cyan-200 transition-all active:scale-90 duration-500 ease-out cursor-pointer">
-<span class="material-symbols-outlined" style="">bed</span>
-</div>
-<div class="text-slate-500 p-3 hover:text-cyan-200 transition-all active:scale-90 duration-500 ease-out cursor-pointer">
-<span class="material-symbols-outlined" style="">notifications</span>
-</div>
+<nav id="glass-nav-container" class="md:hidden fixed bottom-8 left-1/2 -translate-x-1/2 w-[90%] max-w-md h-20 z-50 shadow-[0_20px_50px_rgba(0,229,255,0.1)]">
+    
+    <svg class="absolute w-0 h-0 pointer-events-none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+            <filter id="glass-filter-nav" color-interpolation-filters="sRGB" x="0%" y="0%" width="100%" height="100%">
+                <feImage id="fe-image-nav" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="map" />
+                
+                <feDisplacementMap id="red-channel-nav" in="SourceGraphic" in2="map" result="dispRed" xChannelSelector="R" yChannelSelector="G" scale="-180" />
+                <feColorMatrix in="dispRed" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="red" />
+                
+                <feDisplacementMap id="green-channel-nav" in="SourceGraphic" in2="map" result="dispGreen" xChannelSelector="R" yChannelSelector="G" scale="-170" />
+                <feColorMatrix in="dispGreen" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="green" />
+                
+                <feDisplacementMap id="blue-channel-nav" in="SourceGraphic" in2="map" result="dispBlue" xChannelSelector="R" yChannelSelector="G" scale="-160" />
+                <feColorMatrix in="dispBlue" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="blue" />
+                
+                <feBlend in="red" in2="green" mode="screen" result="rg" />
+                <feBlend in="rg" in2="blue" mode="screen" result="output" />
+                <feGaussianBlur id="blur-nav" in="output" stdDeviation="0" />
+            </filter>
+        </defs>
+    </svg>
+
+    <div id="glass-nav-surface" class="w-full h-full rounded-full flex justify-around items-center px-4 transition-all duration-300" style="background: rgba(35, 38, 44, 0.4); border: 1px solid rgba(129, 236, 255, 0.1);">
+        <div class="bg-cyan-400/10 text-cyan-400 shadow-[0_0_15px_rgba(0,229,255,0.3)] rounded-full p-3 active:scale-90 duration-500 ease-out cursor-pointer z-10">
+            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">event_note</span>
+        </div>
+        <div class="text-slate-500 p-3 hover:text-cyan-200 transition-all active:scale-90 duration-500 ease-out cursor-pointer z-10">
+            <span class="material-symbols-outlined">directions_car</span>
+        </div>
+        <div class="text-slate-500 p-3 hover:text-cyan-200 transition-all active:scale-90 duration-500 ease-out cursor-pointer z-10">
+            <span class="material-symbols-outlined">bed</span>
+        </div>
+        <div class="text-slate-500 p-3 hover:text-cyan-200 transition-all active:scale-90 duration-500 ease-out cursor-pointer z-10">
+            <span class="material-symbols-outlined">notifications</span>
+        </div>
+    </div>
 </nav>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const navContainer = document.getElementById('glass-nav-container');
+        const navSurface = document.getElementById('glass-nav-surface');
+        const feImage = document.getElementById('fe-image-nav');
+
+        // 同步 React 组件中的 Default Props
+        const config = {
+            borderRadius: 40, // 对应 h-20 (80px) 的完全圆角 (80/2)
+            borderWidth: 0.07,
+            brightness: 50,
+            opacity: 0.93,
+            blur: 11,
+            mixBlendMode: 'difference'
+        };
+
+        // 动态生成 Displacement Map
+        const generateDisplacementMap = (width, height) => {
+            const edgeSize = Math.min(width, height) * (config.borderWidth * 0.5);
+            const svgContent = `
+              <svg viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="red-grad" x1="100%" y1="0%" x2="0%" y2="0%">
+                    <stop offset="0%" stop-color="#0000"/>
+                    <stop offset="100%" stop-color="red"/>
+                  </linearGradient>
+                  <linearGradient id="blue-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#0000"/>
+                    <stop offset="100%" stop-color="blue"/>
+                  </linearGradient>
+                </defs>
+                <rect x="0" y="0" width="${width}" height="${height}" fill="black"></rect>
+                <rect x="0" y="0" width="${width}" height="${height}" rx="${config.borderRadius}" fill="url(#red-grad)" />
+                <rect x="0" y="0" width="${width}" height="${height}" rx="${config.borderRadius}" fill="url(#blue-grad)" style="mix-blend-mode: ${config.mixBlendMode}" />
+                <rect x="${edgeSize}" y="${edgeSize}" width="${width - edgeSize * 2}" height="${height - edgeSize * 2}" rx="${config.borderRadius}" fill="hsl(0 0% ${config.brightness}% / ${config.opacity})" style="filter:blur(${config.blur}px)" />
+              </svg>
+            `;
+            return `data:image/svg+xml,${encodeURIComponent(svgContent)}`;
+        };
+
+        // 更新滤镜绑定
+        const updateFilter = () => {
+            if (!navContainer || !feImage) return;
+            const rect = navContainer.getBoundingClientRect();
+            if (rect.width === 0) return;
+            const mapUri = generateDisplacementMap(rect.width, rect.height);
+            feImage.setAttribute('href', mapUri);
+        };
+
+        // 浏览器兼容性检测（复刻 React 代码中的支持检查）
+        // Webkit (Safari) 和 Firefox 对复杂 SVG backdrop-filter 的支持存在问题，使用常规高斯模糊做降级
+        const isWebkit = /Safari/.test(navigator.userAgent) && !/Chrome/.test(navigator.userAgent);
+        const isFirefox = /Firefox/.test(navigator.userAgent);
+        
+        if (!isWebkit && !isFirefox) {
+            // 支持高级特效的浏览器（如 Chrome, Edge）
+            navSurface.style.backdropFilter = 'url(#glass-filter-nav)';
+            navSurface.style.background = 'transparent'; 
+            
+            // 监听导航栏大小变化以更新 Map
+            const resizeObserver = new ResizeObserver(() => {
+                requestAnimationFrame(updateFilter);
+            });
+            resizeObserver.observe(navContainer);
+            updateFilter();
+        } else {
+            // 降级处理：常规亚克力模糊
+            navSurface.style.backdropFilter = 'blur(24px)';
+            navSurface.style.webkitBackdropFilter = 'blur(24px)';
+        }
+    });
+</script>
 </body></html>
